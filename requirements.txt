@@ -1,0 +1,11 @@
+pypdf>=5.0
+sentence-transformers>=3.0
+chromadb>=1.0
+fastapi>=0.110
+uvicorn>=0.30
+python-multipart>=0.0.9
+streamlit>=1.35
+requests>=2.31
+python-dotenv>=1.0
+pytest>=8.0
+reportlab>=4.0

@@ -1,0 +1,10 @@
+.env
+.venv/
+# Notes may be copyrighted or private. Results contain passages from them.
+data/
+results/
+questions/practice.csv
+questions/final.csv
+__pycache__/
+.pytest_cache/
+*.zip

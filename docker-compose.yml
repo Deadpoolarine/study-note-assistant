@@ -1,0 +1,35 @@
+services:
+  api:
+    build: .
+    image: study-notes-assistant
+    # Keys are read when the container starts and are never copied into the image.
+    env_file: .env
+    environment:
+      # Reaches Ollama running on your own computer. Ignored for Groq and Gemini.
+      OLLAMA_URL: http://host.docker.internal:11434
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:8000:8000"   # this computer only
+    volumes:
+      - notes-data:/app/data
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+  ui:
+    image: study-notes-assistant
+    pull_policy: never   # uses the image built for the api service
+    command: ["streamlit", "run", "app.py", "--server.address=0.0.0.0", "--server.port=8501"]
+    environment:
+      API_URL: http://api:8000
+    ports:
+      - "127.0.0.1:8501:8501"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  notes-data:
